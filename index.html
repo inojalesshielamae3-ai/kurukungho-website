@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e2f;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #111827;
+            padding: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        form {
+            background: #2c2f48;
+            padding: 15px;
+            border-radius: 8px;
+            width: 300px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 8px;
+            width: 100%;
+            border: none;
+            background-color: #e50914;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #b20710;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: #2c2f48;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #444;
+            text-align: center;
+        }
+
+        th {
+            background-color: #111827;
+        }
+
+        .delete-btn {
+            background-color: red;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎬 Movie Management System</h1>
+</header>
+
+<div class="container">
+    <h2>Add Movie</h2>
+
+    <form id="movieForm">
+        <input type="text" id="title" placeholder="Movie Title" required>
+        <input type="text" id="genre" placeholder="Genre" required>
+        <input type="number" id="year" placeholder="Release Year" required>
+        <button type="submit">Add Movie</button>
+    </form>
+
+    <h2>Movie List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Genre</th>
+                <th>Year</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="movieTable">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const form = document.getElementById("movieForm");
+    const table = document.getElementById("movieTable");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const title = document.getElementById("title").value;
+        const genre = document.getElementById("genre").value;
+        const year = document.getElementById("year").value;
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${title}</td>
+            <td>${genre}</td>
+            <td>${year}</td>
+            <td><button class="delete-btn">Delete</button></td>
+        `;
+
+        row.querySelector(".delete-btn").addEventListener("click", function() {
+            row.remove();
+        });
+
+        table.appendChild(row);
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
